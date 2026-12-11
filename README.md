@@ -9,6 +9,8 @@
   Works in Chrome, Dia, Arc, Brave, Edge — any Chromium browser.
 </p>
 
+<p align="center"><img src="store/screenshot-1.png" width="720" alt="Before and after: video posts removed from the X feed"></p>
+
 ---
 
 X has no setting to turn off video, and short-form video fries your brain. Unslop X takes it out of your feed entirely.
@@ -66,6 +68,16 @@ Settings are saved with `chrome.storage.sync`, so they follow your browser profi
 - X stores GIFs as videos, so GIFs are hidden too.
 - Opening a link directly to a video post shows an empty page in *Whole post* mode. Switch to *Only video* to read it.
 - X changes its page markup from time to time. If videos start showing up again, the selectors in `content.css` need updating. Please [open an issue](https://github.com/deepweather/unslop-x/issues).
+
+## Building for the Chrome Web Store
+
+```sh
+./scripts/package.sh                  # -> dist/unslop-x-<version>.zip
+python3 scripts/make_icons.py icons   # regenerate icons (needs Pillow)
+python3 scripts/store_images.py .     # regenerate store images (needs Pillow, macOS fonts)
+```
+
+Listing text, permission justifications and privacy answers are in [`store/LISTING.md`](store/LISTING.md).
 
 ## Contributing
 
