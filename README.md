@@ -25,7 +25,8 @@ X has no setting to turn off video, and short-form video fries your brain. Unslo
 
 The extension isn't on the Chrome Web Store yet, so you install it from source (takes 30 seconds):
 
-1. **Download** this repo: click **Code → Download ZIP** and unzip it, or `git clone` it.
+1. **Download** this repo: click **Code → Download ZIP** and unzip it, or run
+   `git clone https://github.com/deepweather/unslop-x.git`
 2. Open your browser's extensions page: `chrome://extensions` (also works in Dia, Arc, Brave, Edge).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the unzipped folder.
@@ -64,7 +65,7 @@ Settings are saved with `chrome.storage.sync`, so they follow your browser profi
 
 - X stores GIFs as videos, so GIFs are hidden too.
 - Opening a link directly to a video post shows an empty page in *Whole post* mode. Switch to *Only video* to read it.
-- X changes its page markup from time to time. If videos start showing up again, the selectors in `content.css` need updating. Please open an issue.
+- X changes its page markup from time to time. If videos start showing up again, the selectors in `content.css` need updating. Please [open an issue](https://github.com/deepweather/unslop-x/issues).
 
 ## Contributing
 
