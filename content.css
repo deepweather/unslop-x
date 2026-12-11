@@ -1,0 +1,20 @@
+/*
+ * Unslop X — hides video on X.
+ * Rules are ON by default (before settings load) so videos never flash in.
+ *   html.unslop-off         -> extension disabled
+ *   html.unslop-media-only  -> keep the post text, remove only the video
+ */
+
+/* Default mode: remove the whole post (timeline cell) if it contains a video. */
+html:not(.unslop-off):not(.unslop-media-only)
+  [data-testid="cellInnerDiv"]:has(video, [data-testid="videoPlayer"], [data-testid="videoComponent"]) {
+  display: none !important;
+}
+
+/* Media-only mode: keep the post, drop the player. */
+html.unslop-media-only:not(.unslop-off) [data-testid="videoPlayer"],
+html.unslop-media-only:not(.unslop-off) [data-testid="videoComponent"],
+html.unslop-media-only:not(.unslop-off) [data-testid="tweetPhoto"]:has(video),
+html.unslop-media-only:not(.unslop-off) [data-testid="card.wrapper"]:has(video) {
+  display: none !important;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #0f1419; --muted: #536471; --line: #eff3f4;
+    --accent: #f4212e; --card: #f7f9f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --fg: #e7e9ea; --muted: #71767b; --line: #2f3336; --card: #16181c; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 280px; padding: 16px;
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--fg);
+  }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  header img { width: 28px; height: 28px; }
+  h1 { font-size: 16px; margin: 0; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 12px; }
+
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .row + .row { border-top: 1px solid var(--line); }
+
+  /* switch */
+  .switch { position: relative; width: 40px; height: 24px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; border-radius: 99px; background: var(--line); transition: .2s; cursor: pointer; }
+  .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+    border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .switch input:checked + .slider { background: var(--accent); }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+
+  /* segmented control */
+  .seg { display: flex; background: var(--card); border-radius: 99px; padding: 3px; margin-top: 4px; }
+  .seg label { flex: 1; text-align: center; padding: 6px 0; border-radius: 99px; cursor: pointer;
+    color: var(--muted); font-size: 13px; font-weight: 600; transition: .15s; }
+  .seg input { display: none; }
+  .seg input:checked + span { color: var(--fg); }
+  .seg label:has(input:checked) { background: var(--bg); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .mode.disabled { opacity: .4; pointer-events: none; }
+  footer { margin-top: 14px; color: var(--muted); font-size: 11px; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Unslop X</h1>
+      <div class="sub">Short-form video, gone.</div>
+    </div>
+  </header>
+
+  <div class="row">
+    <span>Hide videos</span>
+    <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </div>
+
+  <div class="row mode" id="mode">
+    <div style="width:100%">
+      <div class="sub">Remove</div>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="post"><span>Whole post</span></label>
+        <label><input type="radio" name="mode" value="media"><span>Only video</span></label>
+      </div>
+    </div>
+  </div>
+
+  <footer>Changes apply instantly. No data leaves your browser.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
